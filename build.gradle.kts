@@ -9,7 +9,6 @@ multiloader {
         )
         addDependency(
             dependency = getSimpleConfigLibDep("3.0"),
-            publishProjectId = "simple-config-lib",
             isPublishDepEnabled = true
         )
         if (isFabric) {
