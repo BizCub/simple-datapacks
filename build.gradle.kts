@@ -3,12 +3,13 @@ multiloader {
     setCFEnvironment(cfEnvs.both)
 
     configureLoaders {
-        addDependency(
-            dependency = "maven.modrinth:enhanced-world-creation:${getDep("enhanced-world-creation")}",
+        addOptionalDependency(
+            modrinthProject = "enhanced-world-creation",
             configuration = "runtimeOnly"
         )
         addDependency(
-            dependency = getSimpleConfigLibDep(),
+            dependency = getSimpleConfigLibDep("3.0"),
+            publishProjectId = "simple-config-lib",
             isPublishDepEnabled = true
         )
         if (isFabric) {
