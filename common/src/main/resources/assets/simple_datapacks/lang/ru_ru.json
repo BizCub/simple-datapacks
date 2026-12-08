@@ -12,6 +12,8 @@
     "text.simple_datapacks.option.sendRestartWarning.tooltip": "Отправить предупреждение о перезапуска мира?",
     "text.simple_datapacks.option.hideNonPackPathsInLog": "Скрывать пути в журнале датапаков",
     "text.simple_datapacks.option.hideNonPackPathsInLog.tooltip": "Скрывать пути к файлам и папкам в сообщениях о пропущенных записях, которые не являются датапаками.",
+    "text.simple_datapacks.option.filterPacksByType": "Фильтровать паки по типу",
+    "text.simple_datapacks.option.filterPacksByType.tooltip": "Скрывать датапаки в меню ресурспаков, а ресурспаки — в меню датапаков. Паки обоих типов видны в обоих меню.",
     "text.simple_datapacks.option.requiredDatapacksPaths": "Пути к обязательным папкам с пакетами данных",
     "text.simple_datapacks.option.optionalDatapacksPaths": "Пути к необязательным папкам с пакетами данных",
 

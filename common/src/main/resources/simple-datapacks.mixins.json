@@ -10,10 +10,12 @@
         "FeatureFlagsMixin",
         "FolderRepositorySourceMixin",
         "MinecraftServerMixin",
+        "PackMixin",
         "PackRepositoryMixin",
         "ServerPacksSourceMixin"
     ],
     "client": [
-        "CreateWorldScreenMixin"
+        "CreateWorldScreenMixin",
+        "PackSelectionModelMixin"
     ]
 }

@@ -31,6 +31,9 @@ public class SimpleConfig implements Config {
     @Tooltip
     public boolean hideNonPackPathsInLog = Config.super.hideNonPackPathsInLog();
 
+    @Tooltip
+    public boolean filterPacksByType = Config.super.filterPacksByType();
+
     public List<String> requiredDatapacksPaths = Config.super.requiredDatapacksPaths();
 
     public List<String> optionalDatapacksPaths = Config.super.optionalDatapacksPaths();
@@ -63,6 +66,11 @@ public class SimpleConfig implements Config {
     @Override
     public boolean hideNonPackPathsInLog() {
         return this.hideNonPackPathsInLog;
+    }
+
+    @Override
+    public boolean filterPacksByType() {
+        return this.filterPacksByType;
     }
 
     @Override

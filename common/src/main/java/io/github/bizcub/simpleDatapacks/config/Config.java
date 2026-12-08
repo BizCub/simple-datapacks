@@ -50,6 +50,10 @@ public interface Config {
         return true;
     }
 
+    default boolean filterPacksByType() {
+        return false;
+    }
+
     default List<String> requiredDatapacksPaths() {
         return new ArrayList<>();
     }
