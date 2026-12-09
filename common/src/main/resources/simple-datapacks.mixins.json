@@ -10,7 +10,6 @@
         "FeatureFlagsMixin",
         "FolderRepositorySourceMixin",
         "MinecraftServerMixin",
-        "PackMixin",
         "PackRepositoryMixin",
         "ServerPacksSourceMixin"
     ],

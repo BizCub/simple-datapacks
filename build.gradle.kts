@@ -13,9 +13,6 @@ multiloader {
         )
         if (isFabric) {
             addDependency(
-                dependency = "net.fabricmc:fabric-loader:${getDep("fabric")}"
-            )
-            addDependency(
                 dependency = "net.fabricmc.fabric-api:fabric-api:${getDep("fabric-api")}"
             )
             addDependency(

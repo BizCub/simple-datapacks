@@ -21,8 +21,7 @@ public class PackSelectionModelMixin {
     private void sd$filterPacks(CallbackInfoReturnable<Stream<PackSelectionModel.Entry>> cir) {
         if (Config.get().filterPacksByType()) {
             cir.setReturnValue(cir.getReturnValue().filter(entry ->
-                    !(repository.getPack(entry.getId()) instanceof PackMenuVisibility visibility)
-                            || !visibility.simpleDatapacks$isHiddenFromMenu()));
+                    !PackMenuVisibility.isHidden(repository.getPack(entry.getId()))));
         }
     }
 }

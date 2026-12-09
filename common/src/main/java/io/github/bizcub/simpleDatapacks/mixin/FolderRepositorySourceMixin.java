@@ -23,7 +23,7 @@ public class FolderRepositorySourceMixin {
     @ModifyVariable(method = "lambda$loadPacks$0", at = @At("STORE"))
     private Pack sd$classifyPack(Pack pack, Consumer<Pack> consumer, Path path) {
         if (pack != null && Config.get().filterPacksByType()) {
-            ((PackMenuVisibility) pack).simpleDatapacks$hideFromMenu(PackMenuVisibility.isOppositeType(path, packType));
+            PackMenuVisibility.classify(pack, path, packType);
         }
         return pack;
     }
