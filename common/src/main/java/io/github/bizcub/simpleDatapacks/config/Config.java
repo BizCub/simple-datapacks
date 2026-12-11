@@ -50,8 +50,8 @@ public interface Config {
         return true;
     }
 
-    default boolean filterPacksByType() {
-        return false;
+    default boolean validatePackTypes() {
+        return true;
     }
 
     default List<String> requiredDatapacksPaths() {

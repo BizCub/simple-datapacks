@@ -6,6 +6,7 @@ import io.github.bizcub.simpleDatapacks.config.Config;
 import net.minecraft.server.packs.PackType;
 import net.minecraft.server.packs.PackResources;
 import net.minecraft.server.packs.repository.FolderRepositorySource;
+import net.minecraft.server.packs.repository.Pack;
 import net.minecraft.server.packs.repository.PackRepository;
 import net.minecraft.server.packs.repository.PackSource;
 import net.minecraft.server.packs.repository.RepositorySource;
@@ -88,23 +89,28 @@ public class PackRepositoryMixin implements Main.DatapackSources {
             FolderRepositorySource source = new FolderRepositorySource(
                     Paths.get(path), PackType.SERVER_DATA, PackSource.DEFAULT, new DirectoryValidator(p -> true));
             providedDatapacks.add(consumer -> source.loadPacks(pack -> {
-                try (var resources = pack.open()) {
-                    boolean hasData = false;
-                    for (var iterator = resources.iterator(); iterator.hasNext();) {
-                        try (PackResources resource = iterator.next()) {
-                            hasData |= !resource.getNamespaces(PackType.SERVER_DATA).isEmpty();
-                        }
-                    }
-                    if (!hasData) return;
-                    Path packPath = Paths.get(path).resolve(pack.getId().substring(5)).toAbsolutePath().normalize();
-                    Main.DatapackSource previous = sd$packSources.put(pack.getId(), new Main.DatapackSource(packPath, required));
-                    if (previous != null && !previous.path().equals(packPath)) {
-                        sd$logger.warn("Duplicate datapack {}: using {} instead of {}", pack.getId(), packPath, previous.path());
-                    }
-                    consumer.accept(pack);
+                if (Config.get().validatePackTypes() && !sd$hasServerData(pack)) return;
+                Path packPath = Paths.get(path).resolve(pack.getId().substring(5)).toAbsolutePath().normalize();
+                Main.DatapackSource previous = sd$packSources.put(pack.getId(), new Main.DatapackSource(packPath, required));
+                if (previous != null && !previous.path().equals(packPath)) {
+                    sd$logger.warn("Duplicate datapack {}: using {} instead of {}", pack.getId(), packPath, previous.path());
                 }
+                consumer.accept(pack);
             }));
         });
         return providedDatapacks;
+    }
+
+    @Unique
+    private static boolean sd$hasServerData(Pack pack) {
+        try (var resources = pack.open()) {
+            boolean hasData = false;
+            for (var iterator = resources.iterator(); iterator.hasNext();) {
+                try (PackResources resource = iterator.next()) {
+                    hasData |= !resource.getNamespaces(PackType.SERVER_DATA).isEmpty();
+                }
+            }
+            return hasData;
+        }
     }
 }

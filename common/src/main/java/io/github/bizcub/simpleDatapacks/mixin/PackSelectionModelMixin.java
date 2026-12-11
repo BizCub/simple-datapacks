@@ -19,7 +19,7 @@ public class PackSelectionModelMixin {
 
     @Inject(method = {"getSelected", "getUnselected"}, at = @At("RETURN"), cancellable = true)
     private void sd$filterPacks(CallbackInfoReturnable<Stream<PackSelectionModel.Entry>> cir) {
-        if (Config.get().filterPacksByType()) {
+        if (Config.get().validatePackTypes()) {
             cir.setReturnValue(cir.getReturnValue().filter(entry ->
                     !PackMenuVisibility.isHidden(repository.getPack(entry.getId()))));
         }

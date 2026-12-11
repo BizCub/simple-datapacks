@@ -22,8 +22,8 @@ public class FolderRepositorySourceMixin {
 
     @ModifyVariable(method = "lambda$loadPacks$0", at = @At("STORE"))
     private Pack sd$classifyPack(Pack pack, Consumer<Pack> consumer, Path path) {
-        if (pack != null && Config.get().filterPacksByType()) {
-            PackMenuVisibility.classify(pack, path, packType);
+        if (pack != null && packType == PackType.CLIENT_RESOURCES && Config.get().validatePackTypes()) {
+            PackMenuVisibility.classify(pack, path);
         }
         return pack;
     }

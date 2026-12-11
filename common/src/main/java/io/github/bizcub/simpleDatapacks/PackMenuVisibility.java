@@ -1,7 +1,6 @@
 package io.github.bizcub.simpleDatapacks;
 
 import com.google.common.collect.MapMaker;
-import net.minecraft.server.packs.PackType;
 import net.minecraft.server.packs.repository.Pack;
 
 import java.io.IOException;
@@ -16,8 +15,8 @@ public final class PackMenuVisibility {
 
     private PackMenuVisibility() {}
 
-    public static void classify(Pack pack, Path path, PackType type) {
-        if (isOppositeType(path, type)) {
+    public static void classify(Pack pack, Path path) {
+        if (isDataOnly(path)) {
             HIDDEN_PACKS.add(pack);
         }
     }
@@ -26,21 +25,19 @@ public final class PackMenuVisibility {
         return pack != null && HIDDEN_PACKS.contains(pack);
     }
 
-    private static boolean isOppositeType(Path path, PackType type) {
-        String expected = type == PackType.CLIENT_RESOURCES ? "assets" : "data";
-        String opposite = type == PackType.CLIENT_RESOURCES ? "data" : "assets";
+    private static boolean isDataOnly(Path path) {
         if (Files.isDirectory(path)) {
-            return !Files.isDirectory(path.resolve(expected)) && Files.isDirectory(path.resolve(opposite));
+            return !Files.isDirectory(path.resolve("assets")) && Files.isDirectory(path.resolve("data"));
         }
         try (ZipFile zip = new ZipFile(path.toFile())) {
-            boolean hasOpposite = false;
+            boolean hasData = false;
             var entries = zip.entries();
             while (entries.hasMoreElements()) {
                 String name = entries.nextElement().getName();
-                if (name.startsWith(expected + "/")) return false;
-                hasOpposite |= name.startsWith(opposite + "/");
+                if (name.startsWith("assets/")) return false;
+                hasData |= name.startsWith("data/");
             }
-            return hasOpposite;
+            return hasData;
         } catch (IOException e) {
             return false;
         }
