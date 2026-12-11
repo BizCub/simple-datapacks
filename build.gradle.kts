@@ -3,10 +3,7 @@ multiloader {
     setCFEnvironment(cfEnvs.both)
 
     configureLoaders {
-        addOptionalDependency(
-            modrinthProject = "enhanced-world-creation",
-            configuration = "runtimeOnly"
-        )
+        addOptionalDependency("enhanced-world-creation")
         addDependency(
             dependency = getSimpleConfigLibDep("3.0"),
             isPublishDepEnabled = true
