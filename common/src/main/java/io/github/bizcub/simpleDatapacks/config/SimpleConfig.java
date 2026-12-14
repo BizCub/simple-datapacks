@@ -13,11 +13,15 @@ public class SimpleConfig implements Config {
         return ConfigHolder.register(SimpleConfig.class);
     }
     
+    public List<String> requiredDatapacksPaths = Config.super.requiredDatapacksPaths();
+
+    public List<String> optionalDatapacksPaths = Config.super.optionalDatapacksPaths();
+
     @Tooltip
     public boolean copyDatapacks = Config.super.copyDatapacks();
 
     @Tooltip
-    public boolean shouldApplyRequiredPacksToExistingWorld = Config.super.shouldApplyRequiredPacksToExistingWorld();
+    public boolean validatePackTypes = Config.super.validatePackTypes();
 
     @Tooltip
     public boolean enableFeatures = Config.super.enableFeatures();
@@ -29,14 +33,10 @@ public class SimpleConfig implements Config {
     public boolean sendRestartWarning = Config.super.sendRestartWarning();
 
     @Tooltip
-    public boolean hideNonPackPathsInLog = Config.super.hideNonPackPathsInLog();
+    public boolean shouldApplyRequiredPacksToExistingWorld = Config.super.shouldApplyRequiredPacksToExistingWorld();
 
     @Tooltip
-    public boolean validatePackTypes = Config.super.validatePackTypes();
-
-    public List<String> requiredDatapacksPaths = Config.super.requiredDatapacksPaths();
-
-    public List<String> optionalDatapacksPaths = Config.super.optionalDatapacksPaths();
+    public boolean hideNonPackPathsInLog = Config.super.hideNonPackPathsInLog();
 
     @Override
     public boolean copyDatapacks() {
