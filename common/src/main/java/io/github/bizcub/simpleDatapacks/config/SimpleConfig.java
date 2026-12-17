@@ -27,6 +27,7 @@ public class SimpleConfig implements Config {
     public boolean enableFeatures = Config.super.enableFeatures();
 
     @Tooltip
+    @DependsOn(field = "enableFeatures")
     public boolean globalFeatures = Config.super.globalFeatures();
 
     @Tooltip
