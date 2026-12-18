@@ -10,11 +10,11 @@ multiloader {
         )
         if (isFabric) {
             addDependency(
-                dependency = "net.fabricmc.fabric-api:fabric-api:${getDep("fabric-api")}"
+                dependency = getFabricApiDep(),
+                isPublishDepEnabled = true
             )
             addDependency(
-                dependency = "com.terraformersmc:modmenu:${getDep("modmenu")}",
-                repository = "maven.terraformersmc.com/releases",
+                dependency = getModMenuDep(),
                 isPublishDepEnabled = true
             )
         }
